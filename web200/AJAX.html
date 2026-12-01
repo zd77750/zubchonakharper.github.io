@@ -5,19 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WEB 200 - Assignment #14</title>
 </head>
-<header>
-    <h1>Week #14 - AJAX Assignment</h1>
-    <p>Below, is my demonstration to AJAX and JSON functions; like parse, fetch, and stringify.</p>
-</header>
 <body>
-    <h3>Click Button to Change Content</h3>
-    <button id="firstButton" placeholder="Click to Load" type="button" onclick="loadTxt()"></button>
+    <header>
+        <h1>Week #14 - AJAX Assignment</h1>
+        <p>Below is my demonstration of AJAX and JSON using parse, stringify, and fetch.</p>
+    </header>
+
+    <h3>Click Button to Test JSON Parse</h3>
+    <button id="firstButton" type="button" onclick="loadTxt()">Parse JSON</button>
+    <p id="firstResult"></p>
     <hr>
-    <h3>Click Button for AJAX Test</h3>
-    <button id="secondButton" placeholder="Click to Load" type="button" onclick="loadTxt()"></button>
+
+    <h3>Click Button to Test JSON Stringify</h3>
+    <button id="secondButton" type="button" onclick="stringifyTxt()">Stringify JSON</button>
+    <p id="secondResult"></p>
     <hr>
-    <h3>Click Button to Test Fetch</h3>
-    <button id="thirdButton" placeholder="Click to Load" type="button" onclick="loadTxt()"></button>
+
+    <h3>Click Button to Test Fetch (AJAX)</h3>
+    <button id="thirdButton" type="button" onclick="loadUsers()">Load Users</button>
+    <p id="status"></p>
+    <ul id="thirdResult"></ul>
     <hr>
+
+    <script src="AJAX.js"></script>
 </body>
 </html>
