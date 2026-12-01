@@ -1,3 +1,5 @@
+function loadTxt(){
+
 const test = [
     
     {"name": "Daniel",
@@ -10,3 +12,4 @@ const firstName = test.name;
 let student = test[0];
 
 document.getElementByID("firstButton")
+}
