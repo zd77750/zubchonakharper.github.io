@@ -10,14 +10,24 @@
     <p>Below, is my demonstration to AJAX and JSON functions; like parse, fetch, and stringify.</p>
 </header>
 <body>
-    <h3>Click Button to Change Content</h3>
-    <button id="firstButton" placeholder="Click to Load" type="button" onclick="loadTxt()"></button>
-    <hr>
-    <h3>Click Button for AJAX Test</h3>
-    <button id="secondButton" placeholder="Click to Load" type="button" onclick="loadTxt()"></button>
-    <hr>
-    <h3>Click Button to Test Fetch</h3>
-    <button id="thirdButton" placeholder="Click to Load" type="button" onclick="loadTxt()"></button>
-    <hr>
+    <!-- Webpage introduction -->
+    <h1>Simple User Directory</h1>
+
+    <p>Click the button below to retrieve user information
+       from JSONPlaceholder.</p>
+
+    <!-- Button that calls the loadUsers function -->
+    <button id="loadButton" onclick="loadUsers()">
+        Load Users
+    </button>
+
+    <!-- Displays loading, success, or error messages -->
+    <p id="status"></p>
+
+    <!-- Displays the retrieved user information -->
+    <div id="results"></div>
+
+    <!-- Connects the external JavaScript file -->
+<script src="AJAX.js"></script>
 </body>
 </html>
