@@ -21,88 +21,18 @@
         <fieldset>
             <legend>Customer information</legend>
             <label for="customerName">Name</label>
-            <input id="customerName" name="customerName" autocomplete="name" required maxlength="100">
+            <input id="customerName" name="customerName" autocomplete="name">
             <p id="nameError" class="error"></p>
             <label for="address">Delivery address</label>
-            <input id="address" name="address" autocomplete="street-address" required maxlength="200">
+            <input id="address" name="address" autocomplete="street-address">
             <p id="addressError" class="error"></p>
             <label for="phone">Phone (example: 847-555-0123)</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="30">
+            <input id="phone" name="phone" type="tel" autocomplete="tel">
             <p id="phoneError" class="error"></p>
         </fieldset>
-
-            <fieldset>
-                <legend>2. Choose Your Crust</legend>
-
-                <label>
-                    <input type="radio" name="crust"
-                           value="Thin" checked>
-                    Thin - Included
-                </label>
-
-                <label>
-                    <input type="radio" name="crust" value="Pan">
-                    Pan - Add $2.00
-                </label>
-
-                <label>
-                    <input type="radio" name="crust" value="Stuffed">
-                    Stuffed - Add $3.00
-                </label>
-            </fieldset>
-
-            <!-- Checkboxes allow multiple selections. -->
-            <fieldset>
-                <legend>3. Choose Your Toppings</legend>
-                <p>Each topping costs $1.00 per pizza.
-                   Regular cheese is included.</p>
-
-                <label>
-                    <input type="checkbox" name="topping"
-                           value="Extra Cheese">
-                    Extra Cheese
-                </label>
-
-                <label>
-                    <input type="checkbox" name="topping"
-                           value="Pepperoni">
-                    Pepperoni
-                </label>
-
-                <label>
-                    <input type="checkbox" name="topping"
-                           value="Sausage">
-                    Sausage
-                </label>
-
-                <label>
-                    <input type="checkbox" name="topping"
-                           value="Chicken">
-                    Chicken
-                </label>
-
-                <label>
-                    <input type="checkbox" name="topping"
-                           value="Bacon">
-                    Bacon
-                </label>
-
-                <label>
-                    <input type="checkbox" name="topping"
-                           value="Anchovies">
-                    Anchovies
-                </label>
-            </fieldset>
-
-            <fieldset>
-                <legend>4. Number of Pizzas</legend>
-
-                <label for="quantity">Quantity:</label>
-                <input type="number" id="quantity" name="quantity"
-                       min="1" max="10" value="1" required>
-
-                <p>All pizzas will use the same selections.</p>
-            </fieldset>
+        <!-- Every new pizza gets its own radio group and topping boxes. -->
+        <div id="pizzaList"></div>
+        <button id="addPizza" type="button">Add Another Pizza</button>
 
             <fieldset>
                 <legend>5. Customer Information</legend>
