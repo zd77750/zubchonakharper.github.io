@@ -15,35 +15,21 @@
     </header>
 
     <main>
-        <h2>Create Your Order</h2>
-        <p>School project demo. No real order will be sent.</p>
-
-        <form id="pizzaForm">
-            <!-- Matching names allow only one size to be selected. -->
-            <fieldset>
-                <legend>1. Choose Your Pizza Size</legend>
-
-                <label>
-                    <input type="radio" name="size"
-                           value="Small" checked>
-                    Small - $8.00
-                </label>
-
-                <label>
-                    <input type="radio" name="size" value="Medium">
-                    Medium - $10.00
-                </label>
-
-                <label>
-                    <input type="radio" name="size" value="Large">
-                    Large - $12.00
-                </label>
-
-                <label>
-                    <input type="radio" name="size" value="XL">
-                    Extra Large - $14.00
-                </label>
-            </fieldset>
+        <p>Classroom demo: use made-up customer information. Submit sends it to the public JSONPlaceholder practice API. Orders are not saved or delivered.</p>
+    <form id="pizzaForm" novalidate>
+        <!-- JavaScript displays validation messages in the paragraphs. -->
+        <fieldset>
+            <legend>Customer information</legend>
+            <label for="customerName">Name</label>
+            <input id="customerName" name="customerName" autocomplete="name" required maxlength="100">
+            <p id="nameError" class="error"></p>
+            <label for="address">Delivery address</label>
+            <input id="address" name="address" autocomplete="street-address" required maxlength="200">
+            <p id="addressError" class="error"></p>
+            <label for="phone">Phone (example: 847-555-0123)</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="30">
+            <p id="phoneError" class="error"></p>
+        </fieldset>
 
             <fieldset>
                 <legend>2. Choose Your Crust</legend>
