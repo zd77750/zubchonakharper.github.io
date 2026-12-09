@@ -1,6 +1,13 @@
 // Find the form in the HTML document.
 let pizzaForm = document.getElementById("pizzaForm");
 
+// Store one customer's information.
+function Customer(name, address, phone) {
+    this.name = name;
+    this.address = address;
+    this.phone = phone;
+}
+
 // Update the summary whenever a form selection changes.
 pizzaForm.addEventListener("input", updateOrder);
 
