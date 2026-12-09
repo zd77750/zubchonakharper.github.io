@@ -8,11 +8,10 @@ function Customer(name, address, phone) {
     this.phone = phone;
 }
 
-// Update the summary whenever a form selection changes.
-pizzaForm.addEventListener("input", updateOrder);
-
-// Run this function when the customer reviews the order.
-pizzaForm.addEventListener("submit", reviewOrder);
+// Connect HTML events to separate processing functions.
+document.getElementById("addPizza").addEventListener("click", addPizza);
+form.addEventListener("input", updateOrder);
+form.addEventListener("submit", submitOrder);
 
 function updateOrder() {
     // Find the selected radio buttons.

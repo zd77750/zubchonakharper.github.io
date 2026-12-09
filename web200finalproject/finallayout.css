@@ -46,3 +46,5 @@ body {
             cursor: pointer;
             margin-top: 20px;
         }
+
+        button:disabled { cursor: wait; }
