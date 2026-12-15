@@ -16,45 +16,39 @@
 
     <main>
         <p>Classroom demo: use made-up customer information. Submit sends it to the public JSONPlaceholder practice API. Orders are not saved or delivered.</p>
-    <form id="pizzaForm" novalidate>
-        <!-- JavaScript displays validation messages in the paragraphs. -->
-        
-        <!-- Every new pizza gets its own radio group and topping boxes. -->
-        <div id="pizzaList"></div>
-        <button id="addPizza" type="button">Add Pizza</button>
+        <form id="pizzaForm" novalidate>
+            <!-- JavaScript displays validation messages in the paragraphs. -->
 
-            <fieldset id="orderDetails" aria-live="polite">
-                <legend>Order Details</legend>
+            <!-- Every new pizza gets its own radio group and topping boxes. -->
+            <div id="pizzaList"></div>
+            <button id="addPizza" type="button">Add Pizza</button>
+
+            <fieldset>
+                <legend>Contact/Delivery Instructions</legend>
+                <p>Please complete all required customer information.</p>
+                <label for="customerName">Name</label>
+                <input id="customerName" class="customerField" aria-describedby="nameError" required name="customerName" autocomplete="name">
+                <p id="nameError" class="error"></p>
+                <label for="address">Delivery address</label>
+                <input id="address" class="customerField" aria-describedby="addressError" required name="address" autocomplete="street-address">
+                <p id="addressError" class="error"></p>
+                <label for="phone">Phone (example: 847-555-0123)</label>
+                <input id="phone" class="customerField" aria-describedby="phoneError" required name="phone" type="tel" autocomplete="tel">
+                <p id="phoneError" class="error"></p>
+                <label for="comments">Comments (optional, up to 500 characters)</label>
+                <textarea id="comments" class="customerField" aria-describedby="commentsError" name="comments" rows="4" maxlength="500"></textarea>
+                <p id="commentsError" class="error"></p>
             </fieldset>
-
-            <button type="submit">Review Demo Order</button>
+            <fieldset id="orderDetails" aria-live="polite">
+                <legend>Order Summary</legend>
+                <div id="orderSummary"></div>
+                <p id="orderError" class="error"></p>
+            </fieldset>
+            <button id="reviewOrder" type="button">Review Demo Order</button>
             <p id="orderMessage" role="status"></p>
+            <button id="submitOrder" type="submit">Submit Demo Order</button>
+            <p id="status" role="status"></p>
         </form>
-
-        <fieldset>
-            <legend>Contact/Delivery Instructions</legend>
-            <h6>Please Fill Required Customer Information</h6>
-            <label for="customerName">Name</label>
-            <input id="customerName" name="customerName" autocomplete="name">
-            <p id="nameError" class="error"></p>
-            <label for="address">Delivery address</label>
-            <input id="address" name="address" autocomplete="street-address">
-            <p id="addressError" class="error"></p>
-            <label for="phone">Phone (example: 847-555-0123)</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel">
-            <p id="phoneError" class="error"></p>
-            <label for="comments">Comments (optional, up to 500 characters)</label>
-            <textarea id="comments" name="comments" rows="4" maxlength="500"></textarea>
-            <p id="commentsError" class="error"></p>
-        </fieldset>
-        <fieldset>
-            <legend>Order Summary</legend>
-            <div id="orderSummary"></div>
-            <p id="orderError" class="error"></p>
-        </fieldset>
-        <button id="submitOrder" type="submit">Submit Demo Order</button>
-        <p id="status"></p>
-        
     </main>
 
     <script src="finallayout.js"></script>

@@ -14,7 +14,8 @@ body {
             padding: 20px;
         }
 
-        fieldset, section, #orderDetails {
+        fieldset {
+            min-width: 0;
             background-color: white;
             border: 1px solid #800000;
             margin-top: 20px;
@@ -27,8 +28,7 @@ body {
 
         label {
             display: block;
-            margin-bottom: 12px;
-            margin: 10px 0 5px;
+            margin: 10px 0 12px;
         }
 
         .customerField {
@@ -45,12 +45,12 @@ body {
             padding: 8px 12px;
             border: none;
             cursor: pointer;
-            margin-top: 20px;
-            margin: 8px 8px 8px 0;
+            margin: 20px 8px 8px 0;
         }
 
         button:disabled { cursor: wait; }
 
         .error {
+            color: #800000;
             font-weight: bold;
         }

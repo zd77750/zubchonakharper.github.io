@@ -2,12 +2,12 @@
 let form = document.getElementById("pizzaForm");
 
 // Connect HTML events to separate processing functions.
-document.getElementById("addPizza")
-.addEventListener("click", addPizza);
+document.getElementById("addPizza").addEventListener("click", addPizza);
 
 form.addEventListener("input", updateOrder);
 
 form.addEventListener("submit", submitOrder);
+document.getElementById("reviewOrder").addEventListener("click", reviewOrder);
 
 // Store one customer's information.
 function Customer(name, address, phone) {
@@ -38,7 +38,6 @@ let order = new Order();
 let nextPizzaId = 1;
 let submitting = false;
 let toppingChoices = ["Extra Cheese", "Pepperoni", "Sausage", "Chicken", "Bacon", "Anchovies"];
-
 
 // Create another independent pizza section. Existing selections stay intact.
 function addPizza() {
@@ -102,6 +101,7 @@ function readPizzas() {
     let boxes = document.querySelectorAll(".pizza");
     let pizzas = [];
     for (let i = 0; i < boxes.length; i++) {
+        boxes[i].querySelector("legend").textContent = "Pizza " + (i + 1);
         let size = boxes[i].querySelector('input[name^="size"]:checked');
         let crust = boxes[i].querySelector('input[name^="crust"]:checked');
         if (!size || !crust) { throw new Error("Select a size and crust for every pizza."); }
@@ -122,6 +122,7 @@ function updateOrder() {
     if (submitting) { return; }
     document.getElementById("status").textContent = "";
     document.getElementById("orderError").textContent = "";
+    document.getElementById("orderMessage").textContent = "";
     try {
         order.customer = new Customer(
             document.getElementById("customerName").value.trim(),
@@ -152,10 +153,26 @@ function calculatePizza(pizza) {
             throw new Error("Please choose a valid topping.");
         }
     }
-    
-    let totalPrice = pizzaPrice * quantity;
+    return prices.base + crustCents + pizza.toppings.length * prices.topping;
+}
 
-    // Remove only the selected pizza, then recalculate the order.
+// Round the 10% tax once for the whole order.
+function calculateTotals() {
+    let subtotalCents = 0;
+    for (let pizza of order.pizzas) {
+        subtotalCents += Math.round(pizza.price * 100);
+    }
+    let taxCents = Math.round(subtotalCents * 0.10);
+    order.subtotal = subtotalCents / 100;
+    order.tax = taxCents / 100;
+    order.total = (subtotalCents + taxCents) / 100;
+}
+
+function money(amount) {
+    return "$" + amount.toFixed(2);
+}
+
+// Remove only the selected pizza, then recalculate the order.
 function removePizza(box) {
     if (submitting) { return; }
     box.remove();
@@ -201,44 +218,17 @@ function setSubmitting(value) {
     for (let i = 0; i < controls.length; i++) { controls[i].disabled = value; }
 }
 
-    // Template literals insert variables into the HTML.
-    summary.innerHTML = `
-        <p><strong>Size:</strong> ${size}</p>
-        <p><strong>Crust:</strong> ${crust}</p>
-        <p><strong>Toppings:</strong> ${toppingNames}</p>
-        <p><strong>Number of pizzas:</strong> ${quantity}</p>
-        <p><strong>Price per pizza:</strong>
-            $${pizzaPrice.toFixed(2)}</p>
-        <p><strong>Order subtotal:</strong>
-            $${totalPrice.toFixed(2)}</p>
-        <p>Demo prices exclude tax and delivery.</p>
-    `;
-
-function reviewOrder(event) {
-    // Keep the demo form from submitting and reloading the page.
-    event.preventDefault();
-
-    let customerName =
-        document.getElementById("customerName").value.trim();
-
+// Review locally without sending a request.
+function reviewOrder() {
+    if (!updateOrder()) { return; }
     let message = document.getElementById("orderMessage");
-
-    if (customerName === "") {
-        message.textContent = "Please enter your name.";
-        message.style.color = "#800000";
+    if (!validateOrder()) {
+        message.textContent = "Please correct the errors above before submitting.";
         return;
     }
-
-    // Use textContent to display customer-entered text safely.
-    message.textContent =
-        "Thank you, " + customerName +
-        "! Your demo order is ready for review. " +
-        "No real order was sent.";
-
-    // Change CSS through the DOM.
-    message.style.color = "darkgreen";
+    message.textContent = "Thank you, " + order.customer.name +
+        "! Your demo order is ready for review. No order was sent.";
 }
-
 
 // Convert the nested Order object to JSON text for an AJAX POST request.
 function sendOrder() {
@@ -280,8 +270,5 @@ function submitOrder(event) {
     sendOrder().then(readResponse).then(showSuccess).catch(showFailure);
 }
 
-// Display the starting order when the page loads.
-updateOrder();
-
-// Start with one pizza; Add Another Pizza creates additional independent ones.
+// Start with one pizza. Adding it also updates the summary.
 addPizza();
