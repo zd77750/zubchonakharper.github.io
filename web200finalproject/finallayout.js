@@ -1,5 +1,13 @@
 // Find the form in the HTML document.
-let pizzaForm = document.getElementById("pizzaForm");
+let form = document.getElementById("pizzaForm");
+
+// Connect HTML events to separate processing functions.
+document.getElementById("addPizza")
+.addEventListener("click", addPizza);
+
+form.addEventListener("input", updateOrder);
+
+form.addEventListener("submit", submitOrder);
 
 // Store one customer's information.
 function Customer(name, address, phone) {
@@ -7,11 +15,6 @@ function Customer(name, address, phone) {
     this.address = address;
     this.phone = phone;
 }
-
-// Connect HTML events to separate processing functions.
-document.getElementById("addPizza").addEventListener("click", addPizza);
-form.addEventListener("input", updateOrder);
-form.addEventListener("submit", submitOrder);
 
 // Each Pizza gets its OWN toppings array, size and crust.
 function Pizza(size, crust, toppings) {
@@ -35,7 +38,7 @@ let order = new Order();
 let nextPizzaId = 1;
 let submitting = false;
 let toppingChoices = ["Extra Cheese", "Pepperoni", "Sausage", "Chicken", "Bacon", "Anchovies"];
-let form = document.getElementById("pizzaForm");
+
 
 // Create another independent pizza section. Existing selections stay intact.
 function addPizza() {
@@ -149,76 +152,7 @@ function calculatePizza(pizza) {
             throw new Error("Please choose a valid topping.");
         }
     }
-    return prices.base + crustCents + pizza.toppings.length * prices.topping;
-}
-
-function updateOrder() {
-    // Find the selected radio buttons.
-    let size = document.querySelector(
-        'input[name="size"]:checked'
-    ).value;
-
-    let crust = document.querySelector(
-        'input[name="crust"]:checked'
-    ).value;
-
-    let quantityField = document.getElementById("quantity");
-    let summary = document.getElementById("orderSummary");
-
-    // Clear an earlier review message after the order changes.
-    document.getElementById("orderMessage").textContent = "";
-
-    if (!quantityField.checkValidity()) {
-        summary.textContent =
-            "Please enter a whole number from 1 to 10.";
-        return;
-    }
-
-    let quantity = Number(quantityField.value);
-
-    // Determine the base price from the selected size.
-    let sizePrice = 8;
-
-    if (size === "Medium") {
-        sizePrice = 10;
-    } else if (size === "Large") {
-        sizePrice = 12;
-    } else if (size === "XL") {
-        sizePrice = 14;
-    }
-
-    // Determine the additional crust charge.
-    let crustPrice = 0;
-
-    if (crust === "Pan") {
-        crustPrice = 2;
-    } else if (crust === "Stuffed") {
-        crustPrice = 3;
-    }
-
-    // This creates a NodeList containing checked toppings.
-    let toppings = document.querySelectorAll(
-        'input[name="topping"]:checked'
-    );
-
-    let toppingNames = "";
-
-    // Loop through the selected toppings.
-    for (let i = 0; i < toppings.length; i++) {
-        if (i > 0) {
-            toppingNames += ", ";
-        }
-
-        toppingNames += toppings[i].value;
-    }
-
-    if (toppings.length === 0) {
-        toppingNames = "Regular cheese only";
-    }
-
-    // Each selected topping costs $1 per pizza.
-    let toppingPrice = toppings.length * 1;
-    let pizzaPrice = sizePrice + crustPrice + toppingPrice;
+    
     let totalPrice = pizzaPrice * quantity;
 
     // Remove only the selected pizza, then recalculate the order.
@@ -279,7 +213,6 @@ function setSubmitting(value) {
             $${totalPrice.toFixed(2)}</p>
         <p>Demo prices exclude tax and delivery.</p>
     `;
-}
 
 function reviewOrder(event) {
     // Keep the demo form from submitting and reloading the page.
