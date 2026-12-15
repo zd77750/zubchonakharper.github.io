@@ -145,5 +145,46 @@ function reviewOrder(event) {
     message.style.color = "darkgreen";
 }
 
+
+// Convert the nested Order object to JSON text for an AJAX POST request.
+function sendOrder() {
+    return fetch("https://jsonplaceholder.typicode.com/posts", {
+        method: "POST",
+        headers: {"Content-Type": "application/json; charset=UTF-8"},
+        body: JSON.stringify(order)
+    });
+}
+
+// Check the HTTP response and parse the returned JSON.
+function readResponse(response) {
+    if (!response.ok) { throw new Error("Server error: " + response.status); }
+    return response.json();
+}
+
+// Only report success after a valid response arrives.
+function showSuccess(data) {
+    if (!data || !data.id) { throw new Error("The server returned an invalid response."); }
+    setSubmitting(false);
+    document.getElementById("status").textContent = "Demo request succeeded. Response ID: " + data.id + ". Total: " + money(order.total) + ". JSONPlaceholder does not save or deliver this order.";
+}
+
+// Handle network, HTTP or invalid-JSON errors. Keep the order for retrying.
+function showFailure(error) {
+    setSubmitting(false);
+    document.getElementById("status").textContent = "Submission failed: " + error.message + ". Your order is still here. Check your connection and try again.";
+}
+
+// Coordinate validation and submission without reloading the page.
+function submitOrder(event) {
+    event.preventDefault();
+    if (submitting) { return; }
+    let pizzasValid = updateOrder();
+    let fieldsValid = validateOrder();
+    if (!pizzasValid || !fieldsValid) { return; }
+    setSubmitting(true);
+    document.getElementById("status").textContent = "Sending demo order...";
+    sendOrder().then(readResponse).then(showSuccess).catch(showFailure);
+}
+
 // Display the starting order when the page loads.
 updateOrder();
