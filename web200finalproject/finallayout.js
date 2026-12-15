@@ -13,6 +13,30 @@ document.getElementById("addPizza").addEventListener("click", addPizza);
 form.addEventListener("input", updateOrder);
 form.addEventListener("submit", submitOrder);
 
+// Each Pizza gets its OWN toppings array, size and crust.
+function Pizza(size, crust, toppings) {
+    this.size = size;
+    this.crust = crust;
+    this.toppings = toppings;
+    this.price = 0;
+}
+
+// An Order contains a Customer and an array of Pizza objects.
+function Order() {
+    this.customer = new Customer("", "", "");
+    this.pizzas = [];
+    this.comments = "";
+    this.subtotal = 0;
+    this.tax = 0;
+    this.total = 0;
+}
+
+let order = new Order();
+let nextPizzaId = 1;
+let submitting = false;
+let toppingChoices = ["Extra Cheese", "Pepperoni", "Sausage", "Chicken", "Bacon", "Anchovies"];
+let form = document.getElementById("pizzaForm");
+
 function updateOrder() {
     // Find the selected radio buttons.
     let size = document.querySelector(
