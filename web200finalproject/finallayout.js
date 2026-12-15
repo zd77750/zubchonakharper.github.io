@@ -228,6 +228,44 @@ function removePizza(box) {
     updateOrder();
 }
 
+// Validate customer fields, comments and the presence of at least one pizza.
+function validateOrder() {
+    let valid = true;
+    let name = document.getElementById("customerName");
+    let address = document.getElementById("address");
+    let phone = document.getElementById("phone");
+    let comments = document.getElementById("comments");
+    name.setCustomValidity("");
+    address.setCustomValidity("");
+    phone.setCustomValidity("");
+    comments.setCustomValidity("");
+    if (name.value.trim().length < 2) { name.setCustomValidity("Enter a name with at least 2 characters."); }
+    if (address.value.trim().length < 5) { address.setCustomValidity("Enter a delivery address with at least 5 characters."); }
+    // Accept common US formatting, then check for exactly ten digits.
+    let digits = phone.value.replace(/\D/g, "");
+    if (!/^[0-9 ()+.-]+$/.test(phone.value) || digits.length !== 10) {
+        phone.setCustomValidity("Enter a 10-digit phone number, such as 847-555-0123.");
+    }
+    if (comments.value.length > 500) { comments.setCustomValidity("Keep comments to 500 characters."); }
+    let fields = [name, address, phone, comments];
+    let errors = ["nameError", "addressError", "phoneError", "commentsError"];
+    for (let i = 0; i < fields.length; i++) {
+        document.getElementById(errors[i]).textContent = fields[i].validationMessage;
+        if (!fields[i].checkValidity()) { valid = false; }
+    }
+    if (order.pizzas.length === 0) {
+        document.getElementById("orderError").textContent = "Add at least one pizza before submitting.";
+        valid = false;
+    }
+    return valid;
+}
+
+// Freeze the form during submission so the receipt matches what was sent.
+function setSubmitting(value) {
+    submitting = value;
+    let controls = form.querySelectorAll("input, textarea, button");
+    for (let i = 0; i < controls.length; i++) { controls[i].disabled = value; }
+}
 
     // Template literals insert variables into the HTML.
     summary.innerHTML = `
