@@ -18,21 +18,10 @@
         <p>Classroom demo: use made-up customer information. Submit sends it to the public JSONPlaceholder practice API. Orders are not saved or delivered.</p>
     <form id="pizzaForm" novalidate>
         <!-- JavaScript displays validation messages in the paragraphs. -->
-        <fieldset>
-            <legend>Customer information</legend>
-            <label for="customerName">Name</label>
-            <input id="customerName" name="customerName" autocomplete="name">
-            <p id="nameError" class="error"></p>
-            <label for="address">Delivery address</label>
-            <input id="address" name="address" autocomplete="street-address">
-            <p id="addressError" class="error"></p>
-            <label for="phone">Phone (example: 847-555-0123)</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel">
-            <p id="phoneError" class="error"></p>
-        </fieldset>
+        
         <!-- Every new pizza gets its own radio group and topping boxes. -->
         <div id="pizzaList"></div>
-        <button id="addPizza" type="button">Add Another Pizza</button>
+        <button id="addPizza" type="button">Add Pizza</button>
 
             <section id="orderDetails" aria-live="polite">
                 <h2>Order Details</h2>
@@ -43,7 +32,18 @@
         </form>
 
         <fieldset>
-            <legend>Special notes / delivery instructions</legend>
+            <legend>Contact/Delivery Instructions</legend>
+            <br>
+            <h6>Please Fill Required Customer Information</h6>
+            <label for="customerName">Name</label>
+            <input id="customerName" name="customerName" autocomplete="name">
+            <p id="nameError" class="error"></p>
+            <label for="address">Delivery address</label>
+            <input id="address" name="address" autocomplete="street-address">
+            <p id="addressError" class="error"></p>
+            <label for="phone">Phone (example: 847-555-0123)</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel">
+            <p id="phoneError" class="error"></p>
             <label for="comments">Comments (optional, up to 500 characters)</label>
             <textarea id="comments" name="comments" rows="4" maxlength="500"></textarea>
             <p id="commentsError" class="error"></p>
