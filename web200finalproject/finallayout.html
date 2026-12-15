@@ -42,6 +42,21 @@
             <button type="submit">Review Demo Order</button>
             <p id="orderMessage" role="status"></p>
         </form>
+
+        <fieldset>
+            <legend>Special notes / delivery instructions</legend>
+            <label for="comments">Comments (optional, up to 500 characters)</label>
+            <textarea id="comments" name="comments" rows="4" maxlength="500"></textarea>
+            <p id="commentsError" class="error"></p>
+        </fieldset>
+        <section>
+            <h2>Order details</h2>
+            <div id="orderSummary"></div>
+            <p id="orderError" class="error"></p>
+        </section>
+        <button id="submitOrder" type="submit">Submit Demo Order</button>
+        <p id="status"></p>
+        
     </main>
 
     <script src="finallayout.js"></script>
