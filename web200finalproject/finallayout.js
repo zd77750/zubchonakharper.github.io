@@ -37,6 +37,21 @@ let submitting = false;
 let toppingChoices = ["Extra Cheese", "Pepperoni", "Sausage", "Chicken", "Bacon", "Anchovies"];
 let form = document.getElementById("pizzaForm");
 
+// Calculate a single pizza, including its crust and toppings.
+function calculatePizza(pizza) {
+    let prices = getSizePrices(pizza.size);
+    let crustCents = 0;
+    if (pizza.crust === "Pan") { crustCents = 200; }
+    else if (pizza.crust === "Stuffed") { crustCents = 300; }
+    else if (pizza.crust !== "Thin") { throw new Error("Please choose a valid crust."); }
+    for (let i = 0; i < pizza.toppings.length; i++) {
+        if (toppingChoices.indexOf(pizza.toppings[i]) === -1) {
+            throw new Error("Please choose a valid topping.");
+        }
+    }
+    return prices.base + crustCents + pizza.toppings.length * prices.topping;
+}
+
 function updateOrder() {
     // Find the selected radio buttons.
     let size = document.querySelector(
@@ -105,6 +120,13 @@ function updateOrder() {
     let toppingPrice = toppings.length * 1;
     let pizzaPrice = sizePrice + crustPrice + toppingPrice;
     let totalPrice = pizzaPrice * quantity;
+
+    // Remove only the selected pizza, then recalculate the order.
+function removePizza(box) {
+    if (submitting) { return; }
+    box.remove();
+    updateOrder();
+}
 
     // Template literals insert variables into the HTML.
     summary.innerHTML = `
