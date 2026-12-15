@@ -37,6 +37,47 @@ let submitting = false;
 let toppingChoices = ["Extra Cheese", "Pepperoni", "Sausage", "Chicken", "Bacon", "Anchovies"];
 let form = document.getElementById("pizzaForm");
 
+// Create another independent pizza section. Existing selections stay intact.
+function addPizza() {
+    if (submitting) { return; }
+    let id = nextPizzaId;
+    nextPizzaId++;
+    let box = document.createElement("fieldset");
+    box.className = "pizza";
+    box.id = "pizza" + id;
+    let html = '<legend>Pizza ' + id + '</legend>';
+    html += '<h3>Size / base price / price per topping</h3>';
+    html += '<label><input type="radio" name="size' + id + '" value="Small" checked> Small: $8.00 / $0.75</label>';
+    html += '<label><input type="radio" name="size' + id + '" value="Medium"> Medium: $10.00 / $1.00</label>';
+    html += '<label><input type="radio" name="size' + id + '" value="Large"> Large: $12.00 / $1.50</label>';
+    html += '<label><input type="radio" name="size' + id + '" value="XL"> XL: $14.00 / $2.00</label>';
+    html += '<h3>Crust</h3>';
+    html += '<label><input type="radio" name="crust' + id + '" value="Thin" checked> Thin (included)</label>';
+    html += '<label><input type="radio" name="crust' + id + '" value="Pan"> Pan (+$2.00)</label>';
+    html += '<label><input type="radio" name="crust' + id + '" value="Stuffed"> Stuffed (+$3.00)</label>';
+    html += '<h3>Toppings</h3><p>Regular cheese is included. Check or uncheck any toppings.</p>';
+    for (let i = 0; i < toppingChoices.length; i++) {
+        html += '<label><input type="checkbox" name="topping' + id + '" value="' + toppingChoices[i] + '"> ' + toppingChoices[i] + '</label>';
+    }
+    html += '<button type="button">Remove This Pizza</button>';
+    box.innerHTML = html;
+    box.querySelector("button").addEventListener("click", function () {
+        removePizza(box);
+    });
+    document.getElementById("pizzaList").appendChild(box);
+    updateOrder();
+}
+
+
+// Return the base and topping prices for a size. Use cents for calculations.
+function getSizePrices(size) {
+    if (size === "Small") { return {base: 800, topping: 75}; }
+    if (size === "Medium") { return {base: 1000, topping: 100}; }
+    if (size === "Large") { return {base: 1200, topping: 150}; }
+    if (size === "XL") { return {base: 1400, topping: 200}; }
+    throw new Error("Please choose a valid pizza size.");
+}
+
 // Calculate a single pizza, including its crust and toppings.
 function calculatePizza(pizza) {
     let prices = getSizePrices(pizza.size);
