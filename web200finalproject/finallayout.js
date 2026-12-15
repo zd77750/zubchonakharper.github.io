@@ -68,6 +68,22 @@ function addPizza() {
     updateOrder();
 }
 
+// Display every pizza plus the order's subtotal, tax and total.
+function displayOrder() {
+    let summary = document.getElementById("orderSummary");
+    summary.textContent = "";
+    for (let i = 0; i < order.pizzas.length; i++) {
+        let pizza = order.pizzas[i];
+        let toppings = pizza.toppings.join(", ");
+        if (toppings === "") { toppings = "Regular cheese only"; }
+        let paragraph = document.createElement("p");
+        paragraph.textContent = "Pizza " + (i + 1) + ": " + pizza.size + ", " + pizza.crust + "; " + toppings + " — " + money(pizza.price);
+        summary.appendChild(paragraph);
+    }
+    let totals = document.createElement("p");
+    totals.textContent = "Pizzas: " + order.pizzas.length + " | Subtotal: " + money(order.subtotal) + " | Tax (10%): " + money(order.tax) + " | Total: " + money(order.total);
+    summary.appendChild(totals);
+}
 
 // Return the base and topping prices for a size. Use cents for calculations.
 function getSizePrices(size) {
@@ -251,3 +267,6 @@ function submitOrder(event) {
 
 // Display the starting order when the page loads.
 updateOrder();
+
+// Start with one pizza; Add Another Pizza creates additional independent ones.
+addPizza();
