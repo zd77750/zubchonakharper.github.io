@@ -94,6 +94,49 @@ function getSizePrices(size) {
     throw new Error("Please choose a valid pizza size.");
 }
 
+// Read all pizza sections and build fresh Pizza objects with nested arrays.
+function readPizzas() {
+    let boxes = document.querySelectorAll(".pizza");
+    let pizzas = [];
+    for (let i = 0; i < boxes.length; i++) {
+        let size = boxes[i].querySelector('input[name^="size"]:checked');
+        let crust = boxes[i].querySelector('input[name^="crust"]:checked');
+        if (!size || !crust) { throw new Error("Select a size and crust for every pizza."); }
+        let checked = boxes[i].querySelectorAll('input[type="checkbox"]:checked');
+        let toppings = [];
+        for (let j = 0; j < checked.length; j++) {
+            toppings.push(checked[j].value);
+        }
+        let pizza = new Pizza(size.value, crust.value, toppings);
+        pizza.price = calculatePizza(pizza) / 100;
+        pizzas.push(pizza);
+    }
+    return pizzas;
+}
+
+// Refresh the objects and summary after any input changes.
+function updateOrder() {
+    if (submitting) { return; }
+    document.getElementById("status").textContent = "";
+    document.getElementById("orderError").textContent = "";
+    try {
+        order.customer = new Customer(
+            document.getElementById("customerName").value.trim(),
+            document.getElementById("address").value.trim(),
+            document.getElementById("phone").value.trim()
+        );
+        order.comments = document.getElementById("comments").value.trim();
+        order.pizzas = readPizzas();
+        calculateTotals();
+        displayOrder();
+        return true;
+    } catch (error) {
+        document.getElementById("orderError").textContent = error.message;
+        document.getElementById("orderSummary").textContent = "Correct the pizza selections to calculate this order.";
+        return false;
+    }
+}
+
 // Calculate a single pizza, including its crust and toppings.
 function calculatePizza(pizza) {
     let prices = getSizePrices(pizza.size);
@@ -184,6 +227,7 @@ function removePizza(box) {
     box.remove();
     updateOrder();
 }
+
 
     // Template literals insert variables into the HTML.
     summary.innerHTML = `
